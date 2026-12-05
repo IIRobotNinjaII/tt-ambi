@@ -6,8 +6,16 @@
 (function () {
   var HUB = "http://192.168.1.42:8765/api/tt";
 
+  var url = "https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?v=" + Date.now();
+  // YouTube's page requires Trusted Types for script URLs (any policy name is allowed)
+  if (window.trustedTypes && trustedTypes.createPolicy) {
+    try {
+      url = trustedTypes.createPolicy("ambi-tt", { createScriptURL: function (u) { return u; } })
+        .createScriptURL(url);
+    } catch (e) {}
+  }
   var s = document.createElement("script");
-  s.src = "https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?v=" + Date.now();
+  s.src = url;
   (document.head || document.documentElement).appendChild(s);
 
   function videoId() {
